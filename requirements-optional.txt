@@ -1,0 +1,12 @@
+# WebShield — Optional dependencies
+# Install with: pip install -r requirements-optional.txt
+
+# ── PDF report generation ─────────────────────────────────────────────────
+weasyprint>=60.0               # pip install weasyprint
+                               # Also needs: apt install libpango-1.0-0 libcairo2
+
+# ── Faster async event loop ───────────────────────────────────────────────
+uvloop>=0.19.0                 # Linux/macOS only
+
+# ── Advanced JS analysis ──────────────────────────────────────────────────
+# nodejs is required for advanced JS bundle analysis (optional)

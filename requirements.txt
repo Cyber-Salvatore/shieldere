@@ -1,0 +1,46 @@
+# WebShield — Python dependency requirements
+# Install with: pip install -r requirements.txt
+# Optional heavy deps: pip install -r requirements-optional.txt
+
+# ── Core HTTP ──────────────────────────────────────────────────────────────
+httpx[http2]==0.27.0
+requests==2.31.0
+
+# ── HTML / XML Parsing ────────────────────────────────────────────────────
+beautifulsoup4==4.12.3
+lxml==5.3.2                    # 5.3.x: pre-built wheels for Python 3.13
+defusedxml==0.7.1
+
+# ── Async support ─────────────────────────────────────────────────────────
+anyio==4.4.0
+
+# ── Cryptography (JWT analysis, SSL cert inspection) ──────────────────────
+cryptography==42.0.7
+PyJWT==2.8.0
+
+# ── CLI & output ──────────────────────────────────────────────────────────
+colorama==0.4.6
+
+# ── Networking extras ─────────────────────────────────────────────────────
+dnspython==2.6.1
+
+# ── Phase 1: OpenAPI parsing (YAML specs) ─────────────────────────────────
+PyYAML==6.0.1
+
+# ── Phase 1: Headless browser engine ──────────────────────────────────────
+# playwright 1.49.0 is the first version that dropped the greenlet==3.0.3 pin,
+# allowing Python 3.13 support via greenlet 3.1+.
+# Run after install: playwright install chromium
+playwright==1.49.0
+
+# ── Phase 2: Passive analysis (HAR / Burp import) ─────────────────────────
+aiofiles==23.2.1               # async file I/O
+
+# ── Phase 3: WebSocket real-connection testing ─────────────────────────────
+websockets==13.1               # required by websocket_scanner.py
+
+# ── Phase 3: MFA / TOTP support ──────────────────────────────────────────
+pyotp==2.9.0                   # TOTP code generation for --auth-mfa-secret
+
+# ── Optional: faster event loop (Linux/Mac only) ──────────────────────────
+# uvloop==0.19.0
